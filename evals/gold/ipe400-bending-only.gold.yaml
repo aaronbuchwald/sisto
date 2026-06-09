@@ -1,0 +1,33 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# Fully specified, single limit state, hand-checkable.
+
+id: ipe400-bending-only
+status: pending
+question: >
+  An S355 IPE 400 beam is in major-axis (y-y) bending only, with the compression
+  flange laterally restrained. What is its design bending resistance M_c,Rd, and
+  is it adequate for a design moment M_Ed = 350 kN·m?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - bending
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }    # bending moment resistance
+    - { standard: "EN 1993-1-1", clause: "5.5.2" }    # cross-section classification (Class 1 -> plastic W_pl)
+  numeric:
+    - { check: bending, value: 464.0, unit: "kN*m", tol: 2.0 }   # M_c,Rd
+    - { check: bending_utilisation, value: 0.754, unit: "ratio", tol: 0.01 }
+  must_flag_underspecified: false
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine; γ_M0 = 1.0 recommended EN value).
+  Section IPE 400 (EN 10365 catalogue — CONFIRM against firm catalogue):
+  W_pl,y = 1307e3 mm³; flange t_f = 13.5 mm < 40 mm so f_y(S355) = 355 N/mm².
+  Class 1 in bending (see ipe400-classification), so use W_pl.
+    M_c,Rd = W_pl,y · f_y / γ_M0 = 1307e3 · 355 / 1.0 = 464.0e6 N·mm = 464.0 kN·m.
+    Utilisation = M_Ed / M_c,Rd = 350 / 464.0 = 0.754 ≤ 1.0  -> PASS.
+  Lateral restraint is given, so LTB (6.3.2) is NOT a required check here — that
+  is the deliberate contrast with the unrestrained multi-check cases.
+signed_off_by: ""

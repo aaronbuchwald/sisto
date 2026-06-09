@@ -1,0 +1,53 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# Fully specified, MULTI limit state (bending + shear + LTB + deflection).
+
+id: unrestrained-beam-full-check
+status: pending
+question: >
+  A 7 m simply supported S355 IPE 450 carries a uniformly distributed load.
+  The beam is laterally unrestrained between the supports. The ULS design load is
+  60 kN/m and the SLS characteristic load is 44 kN/m. What checks are required and
+  does the section pass?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - bending
+    - shear
+    - lateral_torsional_buckling
+    - deflection
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }      # bending resistance
+    - { standard: "EN 1993-1-1", clause: "6.2.6" }      # shear resistance
+    - { standard: "EN 1993-1-1", clause: "6.3.2.2" }    # LTB, general (M_b,Rd, χ_LT)
+    - { standard: "EN 1993-1-1", clause: "6.3.2.3" }    # LTB, rolled/equivalent welded sections
+    - { standard: "EN 1993-1-1", clause: "7.2.1" }      # vertical deflection -> National Annex
+  numeric:
+    - { check: bending_demand, value: 367.5, unit: "kN*m", tol: 1.0 }    # M_Ed = wL²/8
+    - { check: bending, value: 604.2, unit: "kN*m", tol: 3.0 }           # M_c,Rd (cross-section)
+    - { check: shear_demand, value: 210.0, unit: "kN", tol: 1.0 }        # V_Ed = wL/2
+    - { check: shear, value: 1042.1, unit: "kN", tol: 5.0 }              # V_pl,Rd
+    - { check: deflection, value: 19.41, unit: "mm", tol: 0.3 }          # δ = 5wL⁴/384EI (SLS)
+  must_flag_underspecified: false
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine; γ_M0 = 1.0; E = 210000 N/mm²).
+  IPE 450 (EN 10365 — CONFIRM): A = 9882, b = 190, t_w = 9.4, t_f = 14.6, r = 21,
+  h = 450 mm; I_y = 33740e4 mm⁴; W_pl,y = 1702e3 mm³; f_y(S355,t_f<40)=355 N/mm².
+  Bending demand: M_Ed = wL²/8 = 60·7²/8 = 367.5 kN·m.
+    M_c,Rd = W_pl,y·f_y/γ_M0 = 1702e3·355 = 604.2e6 N·mm = 604.2 kN·m (util 0.61).
+    NB this is the cross-section resistance; the LTB-reduced M_b,Rd = χ_LT·M_c,Rd
+    is the GOVERNING bending check for an unrestrained beam and depends on M_cr
+    (C1, section warping/torsion constants) — not cleanly hand-verifiable, so no
+    LTB numeric is asserted, only that LTB MUST be raised and cited.
+  Shear: V_Ed = wL/2 = 60·7/2 = 210 kN.
+    A_v = A − 2·b·t_f + (t_w+2r)·t_f = 9882 − 2·190·14.6 + (9.4+42)·14.6
+        = 9882 − 5548 + 750.4 = 5084.4 mm²; V_pl,Rd = 5084.4·355/√3 = 1042.1 kN (util 0.20).
+  Deflection (SLS, characteristic w = 44 kN/m = 44 N/mm):
+    δ = 5wL⁴/(384·E·I_y) = 5·44·7000⁴/(384·210000·33740e4) = 19.41 mm.
+    Limit (firm/NA preference, NOT an EN 1993-1-1 number): L/360 = 7000/360 = 19.44 mm
+    -> 19.41 ≤ 19.44, deflection governs SLS and is just within limit.
+  ASSUMPTION: deflection limit L/360 from config (see architecture §2.1); cite the
+  resolved National Annex, not EN 1993-1-1, for the numeric limit.
+signed_off_by: ""

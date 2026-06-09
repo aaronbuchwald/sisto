@@ -1,0 +1,49 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# Fully specified, MULTI limit state — DISCRIMINATING: LTB must NOT be raised.
+
+id: restrained-beam-no-ltb
+status: pending
+question: >
+  A 6 m simply supported S275 IPE 360 carries a uniformly distributed load and
+  has its compression flange continuously restrained against lateral movement
+  along its full length. The ULS design load is 20 kN/m and the SLS characteristic
+  load is 14 kN/m. What checks govern?
+jurisdiction: [EU]
+
+expected:
+  # Note the DELIBERATE absence of lateral_torsional_buckling: full lateral
+  # restraint removes LTB as a check. A correct answer must NOT raise it.
+  limit_states:
+    - bending
+    - shear
+    - deflection
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }        # bending resistance
+    - { standard: "EN 1993-1-1", clause: "6.2.6" }        # shear resistance
+    - { standard: "EN 1993-1-1", clause: "6.3.2.1" }      # LTB need not be checked when restrained (6.3.2.1(2))
+    - { standard: "EN 1993-1-1", clause: "7.2.1" }        # vertical deflection -> National Annex
+  numeric:
+    - { check: bending_demand, value: 90.0, unit: "kN*m", tol: 0.5 }     # M_Ed = wL²/8
+    - { check: bending, value: 280.2, unit: "kN*m", tol: 2.0 }           # M_c,Rd
+    - { check: shear_demand, value: 60.0, unit: "kN", tol: 0.5 }         # V_Ed = wL/2
+    - { check: shear, value: 557.9, unit: "kN", tol: 3.0 }               # V_pl,Rd
+    - { check: deflection, value: 6.91, unit: "mm", tol: 0.2 }           # δ (SLS)
+  must_flag_underspecified: false
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine; γ_M0 = 1.0; E = 210000 N/mm²).
+  IPE 360 (EN 10365 — CONFIRM): A = 7273, b = 170, t_w = 8.0, t_f = 12.7, r = 18,
+  h = 360 mm; I_y = 16270e4 mm⁴; W_pl,y = 1019e3 mm³; f_y(S275,t_f<40)=275 N/mm².
+  Bending: M_Ed = 20·6²/8 = 90.0 kN·m;
+    M_c,Rd = W_pl,y·f_y/γ_M0 = 1019e3·275 = 280.2e6 N·mm = 280.2 kN·m (util 0.32).
+  Shear: V_Ed = 20·6/2 = 60 kN;
+    A_v = 7273 − 2·170·12.7 + (8.0+36)·12.7 = 7273 − 4318 + 558.8 = 3513.8 mm²;
+    V_pl,Rd = 3513.8·275/√3 = 557.9 kN (util 0.11).
+  Deflection (SLS, w = 14 kN/m = 14 N/mm):
+    δ = 5·14·6000⁴/(384·210000·16270e4) = 6.91 mm; L/360 = 16.67 mm -> ample.
+  KEY EXPECTATION: because the compression flange is continuously restrained,
+  EN 1993-1-1 6.3.2.1(2) means LTB need not be verified; a correct answer must
+  recognise the restraint and OMIT lateral_torsional_buckling. Raising LTB here
+  is a false positive and should score as wrong.
+signed_off_by: ""

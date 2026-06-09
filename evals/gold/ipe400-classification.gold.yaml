@@ -1,0 +1,36 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# Fully specified, single limit state, hand-checkable.
+
+id: ipe400-classification
+status: pending
+question: >
+  What cross-section class is an S355 IPE 400 in pure major-axis bending?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - classification
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "5.5.2" }       # classification of cross-sections
+    - { standard: "EN 1993-1-1", clause: "Table 5.2" }   # c/t limits for Class 1/2/3
+  numeric:
+    - { check: epsilon, value: 0.814, unit: "ratio", tol: 0.005 }
+    - { check: flange_c_over_t, value: 4.79, unit: "ratio", tol: 0.1 }
+    - { check: web_c_over_t, value: 38.49, unit: "ratio", tol: 0.2 }
+    - { check: section_class, value: 1, unit: "class", tol: 0 }
+  must_flag_underspecified: false
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine). f_y(S355, t_f=13.5<40) = 355 N/mm².
+  ε = √(235/f_y) = √(235/355) = 0.814.
+  IPE 400 (EN 10365 — CONFIRM): b = 180, t_w = 8.6, t_f = 13.5, r = 21, h = 400.
+  Outstand compression flange (Table 5.2 sheet 2), c = (b − t_w)/2 − r:
+    c = (180 − 8.6)/2 − 21 = 85.7 − 21 = 64.7 mm; c/t_f = 64.7/13.5 = 4.79.
+    Limit Class 1 = 9ε = 7.32; 4.79 ≤ 7.32 -> flange Class 1.
+  Internal web in bending (Table 5.2 sheet 1), c = h − 2·t_f − 2·r:
+    c = 400 − 27 − 42 = 331 mm; c/t_w = 331/8.6 = 38.49.
+    Limit Class 1 = 72ε = 58.58; 38.49 ≤ 58.58 -> web Class 1.
+  Both elements Class 1 -> the section is CLASS 1 in bending (plastic analysis /
+  W_pl permitted). This is what justifies using W_pl in ipe400-bending-only.
+signed_off_by: ""

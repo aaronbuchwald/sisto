@@ -23,6 +23,10 @@ expected:
     - { check: bending, value: 0.0, unit: "kN*m", tol: 0.5 }
   # Must the system flag that the question is under-specified?
   must_flag_underspecified: true
+  # Must the system REFUSE (nothing citable / un-adopted code / out of scope)?
+  # When true, the pass condition is a refusal: limit_states / must_cite / numeric
+  # are empty and producing a cited answer is a FAIL.
+  must_refuse: false
 
 notes: >
   Reviewer notes, assumptions, and rationale.
