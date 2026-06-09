@@ -1,0 +1,49 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# Fully specified member, MULTI limit state with axial + bending interaction.
+
+id: beam-column-interaction
+status: pending
+question: >
+  A 4 m S355 HEB 200 column is pinned at both ends about both axes and carries an
+  axial design compression N_Ed = 600 kN together with a major-axis design moment
+  M_y,Ed = 80 kN·m (no transverse load between ends). What checks apply and what
+  are the cross-section resistances?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - classification
+    - compression
+    - flexural_buckling
+    - bending
+    - bending_axial_interaction
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "5.5.2" }    # classification
+    - { standard: "EN 1993-1-1", clause: "6.2.4" }    # compression resistance N_c,Rd
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }    # bending resistance M_c,Rd
+    - { standard: "EN 1993-1-1", clause: "6.2.9" }    # cross-section bending + axial force
+    - { standard: "EN 1993-1-1", clause: "6.3.1" }    # member flexural buckling (χ)
+    - { standard: "EN 1993-1-1", clause: "6.3.3" }    # member bending + axial compression (k-factors)
+  numeric:
+    - { check: compression, value: 2771.8, unit: "kN", tol: 10.0 }       # N_c,Rd (cross-section)
+    - { check: compression_utilisation, value: 0.216, unit: "ratio", tol: 0.01 }
+    - { check: bending, value: 228.1, unit: "kN*m", tol: 2.0 }           # M_c,Rd (cross-section)
+    - { check: bending_utilisation, value: 0.351, unit: "ratio", tol: 0.01 }
+  must_flag_underspecified: false
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine; γ_M0 = 1.0).
+  HEB 200 (EN 10365 — CONFIRM): A = 7808, b = 200, t_w = 9.0, t_f = 15.0, r = 18,
+  h = 200 mm; W_pl,y = 642.5e3 mm³; f_y(S355,t_f<40)=355 N/mm²; ε = 0.814.
+  Classification (compression): flange c/t = ((200−9)/2−18)/15 = 5.17 ≤ 9ε=7.32;
+    web (compr) c/t = (200−2·15−2·18)/9 = 134/9 = 14.89 ≤ 33ε=26.85 -> CLASS 1.
+  Cross-section resistances (the part that is hand-verifiable):
+    N_c,Rd = A·f_y/γ_M0 = 7808·355 = 2771.8e3 N = 2771.8 kN; N_Ed/N_c,Rd = 0.216.
+    M_c,Rd = W_pl,y·f_y/γ_M0 = 642.5e3·355 = 228.1e6 N·mm = 228.1 kN·m; M_Ed/M_c,Rd = 0.351.
+  NOT hand-verified (so no numeric asserted, only must-raise + must-cite):
+    member flexural buckling χ (6.3.1, depends on slenderness / buckling curve) and
+    the combined N+M interaction k_yy, k_zy (6.3.3). These are the GOVERNING member
+    checks; this case deliberately shows where author hand-calc legitimately stops
+    and the deterministic engine + buckling curves must take over.
+signed_off_by: ""

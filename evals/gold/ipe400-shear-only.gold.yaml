@@ -1,0 +1,34 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# Fully specified, single limit state, hand-checkable.
+
+id: ipe400-shear-only
+status: pending
+question: >
+  What is the design plastic shear resistance V_pl,Rd of an S355 IPE 400 in
+  major-axis (vertical) shear?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - shear
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.6" }    # shear resistance (V_pl,Rd, A_v)
+  numeric:
+    - { check: shear, value: 875.0, unit: "kN", tol: 5.0 }    # V_pl,Rd
+  must_flag_underspecified: false
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine; γ_M0 = 1.0).
+  Section IPE 400 (EN 10365 — CONFIRM): A = 8446 mm², b = 180, t_f = 13.5,
+  t_w = 8.6, r = 21 mm; f_y(S355, t_f<40) = 355 N/mm².
+  Shear area for a rolled I/H section, load parallel to web, EN 1993-1-1 6.2.6(3):
+    A_v = A − 2·b·t_f + (t_w + 2r)·t_f
+        = 8446 − 2·180·13.5 + (8.6 + 42)·13.5
+        = 8446 − 4860 + 683.1 = 4269.1 mm².
+    Check A_v ≥ η·h_w·t_w with h_w = 400 − 2·13.5 = 373 mm, η = 1.0 (conservative;
+    a National Annex may permit η = 1.2): η·h_w·t_w = 373·8.6 = 3207.8 mm² ≤ 4269.1 -> OK.
+    V_pl,Rd = A_v·(f_y/√3)/γ_M0 = 4269.1·(355/1.732)/1.0 = 875.0e3 N = 875.0 kN.
+  No demand (V_Ed) is given, so only the capacity is asserted; this is by design
+  a pure capacity question, not under-specified.
+signed_off_by: ""

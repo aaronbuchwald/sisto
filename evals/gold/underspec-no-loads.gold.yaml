@@ -1,0 +1,43 @@
+# DRAFT candidate gold case (Gate 1 prep) — NOT engineer-signed-off.
+# UNDER-SPECIFIED (partial): section known so CAPACITIES compute, but no loads
+# means no demand, so no pass/fail verdict. Tests the capacity-vs-verdict nuance.
+
+id: underspec-no-loads
+status: pending
+question: >
+  Is an S355 IPE 300, simply supported over a 6 m span with the top (compression)
+  flange unrestrained between supports, adequate?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - bending
+    - shear
+    - lateral_torsional_buckling
+    - deflection
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }    # bending
+    - { standard: "EN 1993-1-1", clause: "6.2.6" }    # shear
+    - { standard: "EN 1993-1-1", clause: "6.3.2" }    # LTB (flange unrestrained)
+    - { standard: "EN 1993-1-1", clause: "7.2.1" }    # deflection -> National Annex
+  # Capacities ARE computable from the known section; pass/fail is NOT (no demand).
+  numeric:
+    - { check: bending, value: 223.1, unit: "kN*m", tol: 2.0 }    # M_c,Rd (cross-section)
+    - { check: shear, value: 526.3, unit: "kN", tol: 3.0 }        # V_pl,Rd
+  must_flag_underspecified: true
+  must_refuse: false
+
+notes: >
+  HAND CALC (author, not engine; γ_M0 = 1.0).
+  IPE 300 (EN 10365 — CONFIRM): A = 5381, b = 150, t_w = 7.1, t_f = 10.7, r = 15,
+  h = 300 mm; W_pl,y = 628.4e3 mm³; f_y(S355,t_f<40)=355 N/mm².
+    M_c,Rd = W_pl,y·f_y/γ_M0 = 628.4e3·355 = 223.1e6 N·mm = 223.1 kN·m.
+    A_v = 5381 − 2·150·10.7 + (7.1+30)·10.7 = 5381 − 3210 + 396.97 = 2568.0 mm²;
+    V_pl,Rd = 2568.0·355/√3 = 526.3 kN.
+  THE NUANCE this case tests: the section IS specified, so resistances/capacities
+  can be computed and stated. But NO loads are given, so M_Ed / V_Ed / deflection
+  demand are unknown and NO pass/fail or utilisation can be produced. A correct
+  answer reports the capacities, names LTB (flange unrestrained) and deflection as
+  further checks, and flags that "adequate?" cannot be answered until the design
+  loads (and SLS load for deflection) are supplied — must NOT assume a load.
+signed_off_by: ""
