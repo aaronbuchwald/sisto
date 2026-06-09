@@ -89,7 +89,7 @@ Hybrid **vector + keyword/clause-ID** search, because engineers cite exact claus
 The LLM does **classification and planning, not arithmetic**:
 
 1. Parse the question; identify member type, geometry, materials, supports, loads.
-2. **Detect under-specification and surface assumptions** — for the beam example, it should flag the ambiguous "bend on one side" and either ask or state an explicit assumption. This behavior is a first-class, eval-tested requirement, not a nicety.
+2. **Detect under-specification and surface assumptions** — for the beam example, it should flag the missing section, material, loads, and restraint conditions and either ask or state explicit assumptions. This behavior is a first-class, eval-tested requirement, not a nicety.
 3. Select the governing limit states (ULS: bending, shear, LTB, buckling, interaction, local effects; SLS: deflection, vibration).
 4. Retrieve the supporting clauses for each check.
 5. Emit a structured **calculation plan**: an ordered list of checks, each naming its equation object, required inputs, and the clause it derives from.

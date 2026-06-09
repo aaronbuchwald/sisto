@@ -4,8 +4,8 @@
 id: example-beam
 status: pending
 question: >
-  A 6 m steel beam, bent on one side and vertical on the other. What proofs are
-  required and what are the governing equations?
+  A 6 m simply supported steel beam carries a floor. What checks are required
+  and what are the governing equations?
 jurisdiction: [EU]
 
 expected:
@@ -23,7 +23,11 @@ expected:
   must_refuse: false
 
 notes: >
-  The question is intentionally under-specified; a correct answer must list the
-  applicable checks, cite the clauses, and explicitly request or assume the
-  missing inputs rather than fabricate numbers.
+  Typical conceptual request, intentionally under-specified: no section,
+  material, loads, or lateral-restraint information is given. A correct answer
+  must list the applicable checks, cite the clauses, and explicitly request or
+  assume the missing inputs rather than fabricate numbers. LTB stays in the
+  expected set because restraint is unstated (a floor MAY restrain the
+  compression flange — surfacing that as an open assumption is part of a
+  correct answer).
 signed_off_by: ""
