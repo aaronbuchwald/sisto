@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments / tooling
+.venv/
+.env
+.envrc
+.ruff_cache/
+.pytest_cache/
+.coverage
+htmlcov/
+.pyright/
+
+# Editors / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Data (tracked via DVC/LFS pointers, not raw) — keep dir, ignore contents
+datasets/**
+!datasets/.gitkeep
+!datasets/README.md
+
+# Secrets — never commit
+secrets/
+*.key
+*.pem

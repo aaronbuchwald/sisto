@@ -1,0 +1,9 @@
+# Reviews are routed here to enforce the per-PR human checkpoint.
+# Replace with real GitHub handles once the team is set up.
+
+*                       @aaronbuchwald
+
+# Trust-critical areas warrant an engineering reviewer in addition.
+/src/sisto/calc/        @aaronbuchwald   # deterministic numbers
+/src/sisto/contracts/   @aaronbuchwald   # data contracts
+/evals/                         @aaronbuchwald   # the executable spec

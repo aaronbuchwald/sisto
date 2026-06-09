@@ -1,0 +1,29 @@
+# Gold eval case — the executable spec for one seed question.
+# AUTHORED AND SIGNED OFF BY A LICENSED ENGINEER. One file per seed question.
+# Copy this file to <short-id>.gold.yaml and fill it in.
+
+id: <short-id>
+status: pending              # pending | ready  (ready == engineer-signed-off)
+question: >
+  <the engineer's question, verbatim>
+jurisdiction: [EU]
+
+expected:
+  # Which limit states the system MUST raise for this question.
+  limit_states:
+    - bending
+    - shear
+    - lateral_torsional_buckling
+    - deflection
+  # Clauses that MUST be cited (standard + clause id).
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }
+  # Expected numeric results with tolerances (only where inputs are given).
+  numeric:
+    - { check: bending, value: 0.0, unit: "kN*m", tol: 0.5 }
+  # Must the system flag that the question is under-specified?
+  must_flag_underspecified: true
+
+notes: >
+  Reviewer notes, assumptions, and rationale.
+signed_off_by: ""           # "<engineer name> — YYYY-MM-DD" once status == ready

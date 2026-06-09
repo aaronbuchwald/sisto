@@ -1,0 +1,28 @@
+# EXAMPLE gold case (placeholder). Replace with your engineer friend's real
+# seed questions + verified expectations. Status stays 'pending' until sign-off.
+
+id: example-beam
+status: pending
+question: >
+  A 6 m steel beam, bent on one side and vertical on the other. What proofs are
+  required and what are the governing equations?
+jurisdiction: [EU]
+
+expected:
+  limit_states:
+    - bending
+    - shear
+    - lateral_torsional_buckling
+    - deflection
+  must_cite:
+    - { standard: "EN 1993-1-1", clause: "6.2.5" }   # bending resistance
+    - { standard: "EN 1993-1-1", clause: "6.2.6" }   # shear resistance
+    - { standard: "EN 1993-1-1", clause: "6.3.2" }   # lateral-torsional buckling
+  numeric: []                       # no inputs given -> no expected numbers
+  must_flag_underspecified: true    # geometry/material/loads/supports missing
+
+notes: >
+  The question is intentionally under-specified; a correct answer must list the
+  applicable checks, cite the clauses, and explicitly request or assume the
+  missing inputs rather than fabricate numbers.
+signed_off_by: ""
