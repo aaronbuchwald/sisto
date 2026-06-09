@@ -1,0 +1,42 @@
+[
+  {
+    "id": "beam-column-interaction",
+    "question": "A 4 m S355 HEB 200 column is pinned at both ends about both axes and carries an axial design compression N_Ed = 600 kN together with a major-axis design moment M_y,Ed = 80 kN\u00b7m (no transverse load between ends). What checks apply and what are the cross-section resistances?"
+  },
+  {
+    "id": "example-beam",
+    "question": "A 6 m simply supported steel beam carries a floor. What checks are required and what are the governing equations?"
+  },
+  {
+    "id": "ipe400-bending-only",
+    "question": "An S355 IPE 400 beam is in major-axis (y-y) bending only, with the compression flange laterally restrained. What is its design bending resistance M_c,Rd, and is it adequate for a design moment M_Ed = 350 kN\u00b7m?"
+  },
+  {
+    "id": "ipe400-classification",
+    "question": "What cross-section class is an S355 IPE 400 in pure major-axis bending?"
+  },
+  {
+    "id": "ipe400-shear-only",
+    "question": "What is the design plastic shear resistance V_pl,Rd of an S355 IPE 400 in major-axis (vertical) shear?"
+  },
+  {
+    "id": "refusal-aisc-unadopted",
+    "question": "Using AISC 360, what is the LRFD design flexural strength \u03c6\u00b7M_n of a W21\u00d744 in ASTM A992 steel?"
+  },
+  {
+    "id": "restrained-beam-no-ltb",
+    "question": "A 6 m simply supported S275 IPE 360 carries a uniformly distributed load and has its compression flange continuously restrained against lateral movement along its full length. The ULS design load is 20 kN/m and the SLS characteristic load is 14 kN/m. What checks govern?"
+  },
+  {
+    "id": "underspec-no-loads",
+    "question": "Is an S355 IPE 300, simply supported over a 6 m span with the top (compression) flange unrestrained between supports, adequate?"
+  },
+  {
+    "id": "underspec-no-section-material",
+    "question": "I've got a beam spanning about 5 m carrying roughly 20 kN/m. Will it be OK?"
+  },
+  {
+    "id": "unrestrained-beam-full-check",
+    "question": "A 7 m simply supported S355 IPE 450 carries a uniformly distributed load. The beam is laterally unrestrained between the supports. The ULS design load is 60 kN/m and the SLS characteristic load is 40 kN/m. What checks are required and does the section pass?"
+  }
+]

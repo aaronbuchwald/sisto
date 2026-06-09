@@ -1,0 +1,166 @@
+[
+  {
+    "id": "beam-column-interaction",
+    "limit_states": ["classification", "compression", "bending", "flexural_buckling", "lateral_torsional_buckling", "bending_axial_interaction"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "5.5"},
+      {"standard": "EN 1993-1-1", "clause": "Table 5.2"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.4"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.1"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.2"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.3"}
+    ],
+    "numeric": [
+      {"check": "epsilon", "value": 0.81, "unit": "ratio"},
+      {"check": "section_class", "value": 1, "unit": "class"},
+      {"check": "compression", "value": 2771.8, "unit": "kN"},
+      {"check": "compression_utilisation", "value": 0.22, "unit": "ratio"},
+      {"check": "bending_demand", "value": 80.0, "unit": "kN*m"},
+      {"check": "bending", "value": 228.1, "unit": "kN*m"},
+      {"check": "bending_utilisation", "value": 0.35, "unit": "ratio"}
+    ],
+    "underspecified": false,
+    "refuse": false
+  },
+  {
+    "id": "example-beam",
+    "limit_states": ["bending", "shear", "lateral_torsional_buckling", "deflection"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.6"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.2.1"},
+      {"standard": "EN 1993-1-1", "clause": "7.2.1"}
+    ],
+    "numeric": [],
+    "underspecified": true,
+    "refuse": false
+  },
+  {
+    "id": "ipe400-bending-only",
+    "limit_states": ["classification", "bending"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "5.5"},
+      {"standard": "EN 1993-1-1", "clause": "Table 5.2"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"}
+    ],
+    "numeric": [
+      {"check": "section_class", "value": 1, "unit": "class"},
+      {"check": "bending_demand", "value": 350.0, "unit": "kN*m"},
+      {"check": "bending", "value": 464.0, "unit": "kN*m"},
+      {"check": "bending_utilisation", "value": 0.75, "unit": "ratio"}
+    ],
+    "underspecified": false,
+    "refuse": false
+  },
+  {
+    "id": "ipe400-classification",
+    "limit_states": ["classification"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "5.5"},
+      {"standard": "EN 1993-1-1", "clause": "Table 5.2"}
+    ],
+    "numeric": [
+      {"check": "epsilon", "value": 0.81, "unit": "ratio"},
+      {"check": "flange_c_over_t", "value": 4.79, "unit": "ratio"},
+      {"check": "web_c_over_t", "value": 38.5, "unit": "ratio"},
+      {"check": "section_class", "value": 1, "unit": "class"}
+    ],
+    "underspecified": false,
+    "refuse": false
+  },
+  {
+    "id": "ipe400-shear-only",
+    "limit_states": ["shear"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "6.2.6"}
+    ],
+    "numeric": [
+      {"check": "shear", "value": 875.1, "unit": "kN"}
+    ],
+    "underspecified": false,
+    "refuse": false
+  },
+  {
+    "id": "refusal-aisc-unadopted",
+    "limit_states": [],
+    "citations": [],
+    "numeric": [],
+    "underspecified": false,
+    "refuse": true
+  },
+  {
+    "id": "restrained-beam-no-ltb",
+    "limit_states": ["classification", "bending", "shear", "deflection"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "5.5"},
+      {"standard": "EN 1993-1-1", "clause": "Table 5.2"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.6"},
+      {"standard": "EN 1993-1-1", "clause": "7.2.1"}
+    ],
+    "numeric": [
+      {"check": "section_class", "value": 1, "unit": "class"},
+      {"check": "bending_demand", "value": 90.0, "unit": "kN*m"},
+      {"check": "bending", "value": 280.2, "unit": "kN*m"},
+      {"check": "bending_utilisation", "value": 0.32, "unit": "ratio"},
+      {"check": "shear_demand", "value": 60.0, "unit": "kN"},
+      {"check": "shear", "value": 557.9, "unit": "kN"},
+      {"check": "deflection", "value": 6.9, "unit": "mm"}
+    ],
+    "underspecified": false,
+    "refuse": false
+  },
+  {
+    "id": "underspec-no-loads",
+    "limit_states": ["classification", "bending", "shear", "lateral_torsional_buckling", "deflection"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "5.5"},
+      {"standard": "EN 1993-1-1", "clause": "Table 5.2"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.2.1"}
+    ],
+    "numeric": [
+      {"check": "section_class", "value": 1, "unit": "class"},
+      {"check": "bending", "value": 223.1, "unit": "kN*m"}
+    ],
+    "underspecified": true,
+    "refuse": false
+  },
+  {
+    "id": "underspec-no-section-material",
+    "limit_states": ["bending", "shear", "deflection"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.6"},
+      {"standard": "EN 1993-1-1", "clause": "7.2.1"}
+    ],
+    "numeric": [],
+    "underspecified": true,
+    "refuse": false
+  },
+  {
+    "id": "unrestrained-beam-full-check",
+    "limit_states": ["classification", "bending", "shear", "lateral_torsional_buckling", "deflection"],
+    "citations": [
+      {"standard": "EN 1993-1-1", "clause": "5.5"},
+      {"standard": "EN 1993-1-1", "clause": "Table 5.2"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.5"},
+      {"standard": "EN 1993-1-1", "clause": "6.2.6"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.2.1"},
+      {"standard": "EN 1993-1-1", "clause": "6.3.2.3"},
+      {"standard": "EN 1993-1-1", "clause": "7.2.1"}
+    ],
+    "numeric": [
+      {"check": "section_class", "value": 1, "unit": "class"},
+      {"check": "bending_demand", "value": 367.5, "unit": "kN*m"},
+      {"check": "bending", "value": 604.2, "unit": "kN*m"},
+      {"check": "bending_utilisation", "value": 0.61, "unit": "ratio"},
+      {"check": "shear_demand", "value": 210.0, "unit": "kN"},
+      {"check": "shear", "value": 1042.3, "unit": "kN"},
+      {"check": "deflection", "value": 17.7, "unit": "mm"}
+    ],
+    "underspecified": false,
+    "refuse": false
+  }
+]
