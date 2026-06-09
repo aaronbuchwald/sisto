@@ -17,7 +17,7 @@ expected:
     - { check: epsilon, value: 0.814, unit: "ratio", tol: 0.005 }
     - { check: flange_c_over_t, value: 4.79, unit: "ratio", tol: 0.1 }
     - { check: web_c_over_t, value: 38.49, unit: "ratio", tol: 0.2 }
-    - { check: section_class, value: 1, unit: "class", tol: 0 }
+    - { check: section_class, value: 1, unit: "dimensionless", tol: 0 }
   must_flag_underspecified: false
   must_refuse: false
 
@@ -33,4 +33,6 @@ notes: >
     Limit Class 1 = 72ε = 58.58; 38.49 ≤ 58.58 -> web Class 1.
   Both elements Class 1 -> the section is CLASS 1 in bending (plastic analysis /
   W_pl permitted). This is what justifies using W_pl in ipe400-bending-only.
+  The section_class numeric is the EN cross-section class NUMBER (1–4), a
+  dimensionless value asserted as an exact match (tol 0).
 signed_off_by: ""

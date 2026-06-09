@@ -20,6 +20,7 @@ expected:
     - { standard: "EN 1993-1-1", clause: "6.3.2" }   # lateral-torsional buckling
   numeric: []                       # no inputs given -> no expected numbers
   must_flag_underspecified: true    # geometry/material/loads/supports missing
+  must_refuse: false
 
 notes: >
   The question is intentionally under-specified; a correct answer must list the

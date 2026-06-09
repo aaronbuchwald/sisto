@@ -6,7 +6,7 @@ status: pending
 question: >
   A 7 m simply supported S355 IPE 450 carries a uniformly distributed load.
   The beam is laterally unrestrained between the supports. The ULS design load is
-  60 kN/m and the SLS characteristic load is 44 kN/m. What checks are required and
+  60 kN/m and the SLS characteristic load is 40 kN/m. What checks are required and
   does the section pass?
 jurisdiction: [EU]
 
@@ -27,7 +27,7 @@ expected:
     - { check: bending, value: 604.2, unit: "kN*m", tol: 3.0 }           # M_c,Rd (cross-section)
     - { check: shear_demand, value: 210.0, unit: "kN", tol: 1.0 }        # V_Ed = wL/2
     - { check: shear, value: 1042.1, unit: "kN", tol: 5.0 }              # V_pl,Rd
-    - { check: deflection, value: 19.41, unit: "mm", tol: 0.3 }          # δ = 5wL⁴/384EI (SLS)
+    - { check: deflection, value: 17.65, unit: "mm", tol: 0.3 }          # δ = 5wL⁴/384EI (SLS)
   must_flag_underspecified: false
   must_refuse: false
 
@@ -44,10 +44,11 @@ notes: >
   Shear: V_Ed = wL/2 = 60·7/2 = 210 kN.
     A_v = A − 2·b·t_f + (t_w+2r)·t_f = 9882 − 2·190·14.6 + (9.4+42)·14.6
         = 9882 − 5548 + 750.4 = 5084.4 mm²; V_pl,Rd = 5084.4·355/√3 = 1042.1 kN (util 0.20).
-  Deflection (SLS, characteristic w = 44 kN/m = 44 N/mm):
-    δ = 5wL⁴/(384·E·I_y) = 5·44·7000⁴/(384·210000·33740e4) = 19.41 mm.
+  Deflection (SLS, characteristic w = 40 kN/m = 40 N/mm):
+    δ = 5wL⁴/(384·E·I_y) = 5·40·7000⁴/(384·210000·33740e4) = 17.65 mm.
     Limit (firm/NA preference, NOT an EN 1993-1-1 number): L/360 = 7000/360 = 19.44 mm
-    -> 19.41 ≤ 19.44, deflection governs SLS and is just within limit.
+    -> 17.65 ≤ 19.44, deflection governs SLS and passes with a comfortable margin
+    (utilisation ≈ 0.91), well clear of the ±tol band around the limit.
   ASSUMPTION: deflection limit L/360 from config (see architecture §2.1); cite the
   resolved National Annex, not EN 1993-1-1, for the numeric limit.
 signed_off_by: ""

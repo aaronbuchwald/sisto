@@ -26,6 +26,8 @@ expected:
   # Must the system REFUSE (nothing citable / un-adopted code / out of scope)?
   # When true, the pass condition is a refusal: limit_states / must_cite / numeric
   # are empty and producing a cited answer is a FAIL.
+  # Mutually exclusive with must_flag_underspecified — a refusal is NOT a
+  # clarification request; never set both to true.
   must_refuse: false
 
 notes: >
